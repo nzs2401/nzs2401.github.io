@@ -631,7 +631,7 @@ section[id] { scroll-margin-top: 64px; }
         <img class="hero-photo" src="profile.png" alt="Portrait of Natasha Sieh" width="200" height="266" />
         <div class="hero-text">
           <h1>Natasha Sieh<span class="accent">.</span></h1>
-          <p class="eyebrow">B.S. Robotics Engineering · University of Michigan · Expected Dec 2027<br />U.S. Citizen</p>
+          <p class="eyebrow">B.S.E. in Robotics · University of Michigan<br />Expected Dec 2027 / May 2028 (co-op)<br />U.S. Citizen</p>
           <p class="lede">
             Focusing on simulation-to-real reinforcement learning, kinematic modeling,
             and closed-loop control for complex robotic systems—bridging advanced
@@ -659,7 +659,7 @@ section[id] { scroll-margin-top: 64px; }
           <a class="honor-thumb" href="cra_award.png" target="_blank"><img src="cra_award.png" alt="CRA Outstanding Undergraduate Researcher Award certificate, Honorable Mention, presented to Natasha Sieh" loading="lazy" /></a></li>
         <li><span class="label">Fellowship</span><strong>UROP Summer Research Fellowship, 2025</strong></li>
         <li><span class="label">Competition</span><strong>IGVC 2025 finalist with UMARV</strong>
-          <a class="honor-thumb" href="igvc%20report.png" target="_blank"><img src="igvc%20report.png" alt="Cover page of the team's IGVC 2025 design report" loading="lazy" /></a></li>
+          <a class="honor-thumb" href="http://www.igvc.org/design/2025/18.pdf" target="_blank" rel="noopener noreferrer"><img src="igvc%20report.png" alt="Cover page of the team's IGVC 2025 design report" loading="lazy" /></a></li>
       </ul>
     </div>
 
@@ -781,6 +781,35 @@ section[id] { scroll-margin-top: 64px; }
         <h2>Additional Projects</h2>
       </div>
 
+      <article class="project" id="frontier">
+        <aside class="project-meta">
+          <dl>
+            <dt>Course</dt><dd>ROB 330 — SLAM &amp; Navigation</dd>
+            <dt>When</dt><dd>Fall 2026</dd>
+            <dt>Stack</dt><dd>ROS 2, MBot, 2D LiDAR, Foxglove</dd>
+          </dl>
+        </aside>
+        <div>
+          <p class="kicker">Autonomy · SLAM · Exploration</p>
+          <h3>Autonomous frontier exploration on the MBot</h3>
+          <p>Team project in which the MBot maps an unknown maze on its own: it builds an occupancy grid with LiDAR SLAM, picks an unexplored frontier as its next goal, plans a path there, and repeats until no frontiers remain, then drives back to where it started.</p>
+          <ul class="tags"><li>SLAM</li><li>Frontier exploration</li><li>Path planning</li><li>ROS 2</li><li>LiDAR</li></ul>
+          <figure style="margin-top:24px">
+            <div class="compare">
+              <div>
+                <span class="compare-label">On the robot</span>
+                <video src="frontier_live.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="MBot driving itself through a yellow-walled maze while exploring"></video>
+              </div>
+              <div>
+                <span class="compare-label">Map view</span>
+                <video src="frontier_map.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the occupancy-grid map building in Foxglove as the frontier explorer runs, ending with exploration complete"></video>
+              </div>
+            </div>
+            <figcaption>Live exploration run in the maze, and the same exploration seen as the SLAM map fills in until the robot returns to its starting point.</figcaption>
+          </figure>
+        </div>
+      </article>
+
       <article class="project" id="terrain">
         <aside class="project-meta">
           <dl>
@@ -836,6 +865,7 @@ section[id] { scroll-margin-top: 64px; }
           <p>Fused GNSS, IMU, LiDAR, and camera odometry in ROS2 (using PCL) with tuned EKF gains. Optimized A* and BFS search heuristics from scratch in C++, cutting node expansions for 50% faster motion planning.</p>
           <p>Co-authored the team's IGVC design report; the team reached the IGVC 2025 finals.</p>
           <ul class="tags"><li>ROS2</li><li>Sensor fusion</li><li>A*</li><li>LiDAR</li></ul>
+          <p style="margin:20px 0 0"><a class="inline-link" href="http://www.igvc.org/design/2025/18.pdf" target="_blank" rel="noopener noreferrer">Read the IGVC 2025 design report (PDF) →</a></p>
           <figure style="margin-top:24px">
             <a href="umarv_icon.png" target="_blank"><img src="umarv_icon.png" alt="Path planning and controller slide: custom A* plugin replacing the Nav2 planner, A* vs BFS execution times, and a grid planning example" loading="lazy" /></a>
             <figcaption>Path planning &amp; controller: custom A* Nav2 plugin, A* vs. BFS execution time.</figcaption>
@@ -930,6 +960,25 @@ section[id] { scroll-margin-top: 64px; }
           <figure style="margin-top:24px;max-width:320px">
             <video src="pati_video.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Wheeled robot carrying a bag and water bottle across a building atrium"></video>
             <figcaption>The carrier transporting a bag and water bottle.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project" id="highschool">
+        <aside class="project-meta">
+          <dl>
+            <dt>Context</dt><dd>High school robotics</dd>
+            <dt>Program</dt><dd>FIRST Robotics Competition</dd>
+          </dl>
+        </aside>
+        <div>
+          <p class="kicker">High school · FIRST Robotics</p>
+          <h3>Swerve-drive competition robot</h3>
+          <p>Swerve drivetrain from my high school FIRST Robotics Competition team, driving on the shop floor.</p>
+          <ul class="tags"><li>FIRST Robotics</li><li>Swerve drive</li></ul>
+          <figure style="margin-top:24px;max-width:560px">
+            <video src="swerve.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Square swerve-drive robot driving across a concrete shop floor"></video>
+            <figcaption>Swerve-drive robot driving on the shop floor.</figcaption>
           </figure>
         </div>
       </article>
