@@ -374,6 +374,25 @@ figcaption {
   margin-top: 10px;
 }
 
+/* Grid of figures (high school section) */
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.media-grid figure img,
+.media-grid figure video {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .media-grid { grid-template-columns: 1fr; }
+}
+
 /* Before / after video pair */
 
 .compare { display: grid; gap: 16px; }
@@ -995,17 +1014,28 @@ section[id] { scroll-margin-top: 64px; }
           <dl>
             <dt>Context</dt><dd>High school robotics</dd>
             <dt>Program</dt><dd>FIRST Robotics Competition</dd>
+            <dt>Stack</dt><dd>Onshape CAD, gearbox design, shop fabrication</dd>
           </dl>
         </aside>
         <div>
           <p class="kicker">High school · FIRST Robotics</p>
-          <h3>Swerve-drive competition robot</h3>
-          <p>Swerve drivetrain from my high school FIRST Robotics Competition team, driving on the shop floor.</p>
-          <ul class="tags"><li>FIRST Robotics</li><li>Swerve drive</li></ul>
-          <figure style="margin-top:24px;max-width:560px">
-            <video src="swerve.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Square swerve-drive robot driving across a concrete shop floor"></video>
-            <figcaption>Swerve-drive robot driving on the shop floor.</figcaption>
-          </figure>
+          <h3>High school robotics: swerve drive, gearbox design &amp; fabrication</h3>
+          <p>Where I started: a swerve-drive FIRST Robotics Competition robot, a gearbox assembly I designed in Onshape, and hands-on shop work like drilling and tapping parts.</p>
+          <ul class="tags"><li>FIRST Robotics</li><li>Swerve drive</li><li>Onshape CAD</li><li>Gearbox design</li><li>Drilling &amp; tapping</li></ul>
+          <div class="media-grid">
+            <figure>
+              <video src="swerve.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Square swerve-drive robot driving across a concrete shop floor"></video>
+              <figcaption>Swerve-drive robot driving on the shop floor.</figcaption>
+            </figure>
+            <figure>
+              <video src="gearbox_cad.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Onshape gearbox assembly with gears turning through an animated mate"></video>
+              <figcaption>Gearbox assembly in Onshape, with the gear train running through an animated mate.</figcaption>
+            </figure>
+            <figure>
+              <a href="hs_drill_press.jpg" target="_blank"><img src="hs_drill_press.jpg" alt="Natasha in safety glasses drilling and tapping a part on a drill press" loading="lazy" /></a>
+              <figcaption>Drilling and tapping a part on the drill press.</figcaption>
+            </figure>
+          </div>
         </div>
       </article>
 
