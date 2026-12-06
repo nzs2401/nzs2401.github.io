@@ -810,6 +810,31 @@ section[id] { scroll-margin-top: 64px; }
         </div>
       </article>
 
+      <article class="project" id="perception">
+        <aside class="project-meta">
+          <dl>
+            <dt>Course</dt><dd>ROB 498 — 3D Robot Perception (Lab 1)</dd>
+            <dt>When</dt><dd>Fall 2026</dd>
+            <dt>Stack</dt><dd>PyTorch, sparse 3D U-Net, gsplat, VGGT, TSDF, V100 (Great Lakes)</dd>
+          </dl>
+        </aside>
+        <div>
+          <p class="kicker">Perception · 3D mapping · Collision checking</p>
+          <h3>Does a better 3D map make a safer robot?</h3>
+          <p>Built four 3D representations of the same room (learned segmentation with a sparse 3D U-Net trained from scratch, 3D Gaussian splatting, feed-forward reconstruction with VGGT, and a TSDF baseline), then used each one as a collision checker for a 15 cm sphere robot across 1,876 configurations.</p>
+          <p>VGGT has the best geometry (F = 0.827) but misses 21.7% of collisions. The splat has worse geometry (F = 0.630) and misses 0.1%. Higher fidelity did not mean a safer robot: missed collisions follow recall, from gaps in the map, while detours follow precision.</p>
+          <ul class="tags"><li>Gaussian splatting</li><li>VGGT</li><li>TSDF</li><li>3D segmentation</li><li>Collision checking</li></ul>
+          <figure style="margin-top:24px">
+            <a href="rob498_splat_vs_photo.jpg" target="_blank"><img src="rob498_splat_vs_photo.jpg" alt="Held-out view: ground-truth photo of a room with a red deck chair beside the Gaussian splat render of the same view" loading="lazy" /></a>
+            <figcaption>A held-out view: ground truth (left) and the 30k-iteration Gaussian splat render (right).</figcaption>
+          </figure>
+          <figure style="margin-top:24px">
+            <a href="rob498_vggt_errors.jpg" target="_blank"><img src="rob498_vggt_errors.jpg" alt="Four input views with VGGT's worst-decile reconstruction errors highlighted in red on a windowsill, bottle, aluminium stand, and white ceiling" loading="lazy" /></a>
+            <figcaption>Where VGGT's worst errors fall (red): textureless, reflective, and thin or repeating surfaces.</figcaption>
+          </figure>
+        </div>
+      </article>
+
       <article class="project" id="terrain">
         <aside class="project-meta">
           <dl>
