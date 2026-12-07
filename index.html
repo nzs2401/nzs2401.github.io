@@ -719,9 +719,14 @@ section[id] { scroll-margin-top: 64px; }
             </div>
             <figcaption>FIG. 01 — Training progress on the simplified bipedal model in Isaac Sim: earlier run (before) vs. the tilted-ankle version (after), ahead of scaling to the full 20-DOF humanoid.</figcaption>
           </figure>
+          <figure style="margin-top:24px;max-width:300px">
+            <span class="compare-label after">On hardware</span>
+            <video src="wolverbot_hardware.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Wolverbot bipedal legs running a trained policy on carpet, with a hand-held safety tether"></video>
+            <figcaption>FIG. 02 — My trained policy running on the physical robot through my node runner, with a safety tether.</figcaption>
+          </figure>
           <figure style="margin-top:24px">
             <a href="reachable_shot_zone.png" target="_blank"><img src="reachable_shot_zone.png" alt="Heatmap of Monte Carlo kick success probability across the field, with a guaranteed-safe shot boundary (±8° aim, ±15% speed error) inside the nominal perfect-kick boundary" loading="lazy" /></a>
-            <figcaption>FIG. 02 — Reachability-based safe shot zone: guaranteed-safe boundary (±8° aim, ±15% speed error) vs. nominal perfect-kick boundary, over Monte Carlo success probability.</figcaption>
+            <figcaption>FIG. 03 — Reachability-based safe shot zone: guaranteed-safe boundary (±8° aim, ±15% speed error) vs. nominal perfect-kick boundary, over Monte Carlo success probability.</figcaption>
           </figure>
         </div>
         <div class="case-body">
@@ -733,9 +738,9 @@ section[id] { scroll-margin-top: 64px; }
             <dt>Approach</dt>
             <dd>Exported Onshape CAD to USD/URDF, verified per-link masses, and stabilized MuJoCo contact physics. Trained a velocity-tracking PPO policy with multi-objective reward shaping. Currently training on a simplified robot model before scaling up to the full 20-DOF humanoid.</dd>
             <dt>Outcome</dt>
-            <dd>Debugged reward plateaus and inverted-knee gaits; built physical joint-verification workflows for Pypot hardware bring-up.</dd>
+            <dd>Debugged reward plateaus and inverted-knee gaits; built physical joint-verification workflows for Pypot hardware bring-up. Deployed my trained policy on the physical robot through my node runner (FIG. 02).</dd>
             <dt>Safety</dt>
-            <dd>Adapted reachability-based trajectory design (RTD) in Python/NumPy to compute safe shooting zones for the humanoid. Modeled ±8° aim error and ±15% kick-speed error, comparing a worst-case guaranteed-safe boundary against Monte Carlo success probability. The worst-case safe zone came out 22% smaller than the nominal one (FIG. 02).</dd>
+            <dd>Adapted reachability-based trajectory design (RTD) in Python/NumPy to compute safe shooting zones for the humanoid. Modeled ±8° aim error and ±15% kick-speed error, comparing a worst-case guaranteed-safe boundary against Monte Carlo success probability. The worst-case safe zone came out 22% smaller than the nominal one (FIG. 03).</dd>
           </dl>
           <ul class="tags"><li>Reinforcement learning</li><li>MuJoCo</li><li>URDF / USD</li><li>Sim-to-real</li><li>Reachability analysis</li><li>Monte Carlo</li></ul>
         </div>
@@ -746,11 +751,11 @@ section[id] { scroll-margin-top: 64px; }
         <div class="case-media">
           <figure>
             <video src="SSS_video.webm" autoplay muted loop playsinline controls preload="metadata" aria-label="Side-scan sonar simulation running in OceanSim"></video>
-            <figcaption>FIG. 03 — Side-scan sonar simulation in OceanSim</figcaption>
+            <figcaption>FIG. 04 — Side-scan sonar simulation in OceanSim</figcaption>
           </figure>
           <figure style="margin-top:24px">
             <img src="oceansim.png" alt="Side-scan sonar simulation in OceanSim" loading="lazy" />
-            <figcaption>FIG. 04 — OceanSim side-scan sonar</figcaption>
+            <figcaption>FIG. 05 — OceanSim side-scan sonar</figcaption>
           </figure>
         </div>
         <div class="case-body">
