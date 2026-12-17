@@ -806,6 +806,51 @@ section[id] { scroll-margin-top: 64px; }
         <h2>Additional Projects</h2>
       </div>
 
+      <article class="project" id="controls">
+        <aside class="project-meta">
+          <dl>
+            <dt>Context</dt><dd>Personal project on the Wolverbots robot</dd>
+            <dt>When</dt><dd>Dec 2026</dd>
+            <dt>Stack</dt><dd>ROS 2, Python, NumPy, OSQP, CasADi, SciPy, ONNX Runtime, TensorRT</dd>
+          </dl>
+        </aside>
+        <div>
+          <p class="kicker">Controls · timing · system ID</p>
+          <h3>Control-loop timing, MPC vs. PID and system ID</h3>
+          <p>Profiled the 50 Hz ROS 2 control loop of our humanoid's policy node from message timestamps (period, jitter,
+            latency). Under CPU load it missed 11% of its deadlines; I traced that to PyTorch oversubscribing threads and
+            fixed it (0 missed, p99 jitter 17 ms → 0.4 ms). Measured on a development laptop running the robot's real
+            software with simulated motors.</p>
+          <p>Built a delay-compensated, offset-free linear MPC (OSQP, cross-checked in CasADi) for a leg joint and
+            compared it with PID and PID + feedforward in simulation: within the 27 N·m torque limit it settled 4× faster
+            than PID, with solves under 0.5 ms. Identified the joint's inertia, damping, gravity term and delay from step
+            responses (nonlinear least squares), validated on held-out frequency sweeps (simulator data).</p>
+          <p>Benchmarked the policy network in PyTorch, ONNX Runtime and TensorRT: at batch 1, one CPU thread beat the GPU,
+            because copying data to and from the GPU took longer than the math.</p>
+          <ul class="tags"><li>ROS 2</li><li>Real-time timing</li><li>MPC</li><li>OSQP / CasADi</li><li>System ID</li><li>ONNX / TensorRT</li></ul>
+          <figure style="margin-top:24px">
+            <div class="compare">
+              <div>
+                <span class="compare-label">Before</span>
+                <a href="loop_timing_before.png" target="_blank"><img src="loop_timing_before.png" alt="Control-loop period under CPU load with default PyTorch threading: many cycles far beyond the 20 ms deadline" loading="lazy" /></a>
+              </div>
+              <div>
+                <span class="compare-label after">After</span>
+                <a href="loop_timing_after.png" target="_blank"><img src="loop_timing_after.png" alt="Control-loop period under the same load with one PyTorch thread: cycles stay at 20 ms" loading="lazy" /></a>
+              </div>
+            </div>
+            <figcaption>Policy-node loop period under CPU load, before and after limiting PyTorch to one thread (development laptop).</figcaption>
+          </figure>
+          <figure style="margin-top:24px">
+            <a href="mpc_vs_pid_tracking.png" target="_blank"><img src="mpc_vs_pid_tracking.png" alt="Joint angle tracking of a gait trajectory: PID, PID with feedforward, and MPC" loading="lazy" /></a>
+            <figcaption>Gait tracking on the joint model: PID vs. PID + feedforward vs. MPC (simulation).</figcaption>
+          </figure>
+          <!-- Uncomment once the repo is public:
+          <p style="margin:20px 0 0"><a class="inline-link" href="https://github.com/nzs2401/controls-portfolio" target="_blank" rel="noopener noreferrer">View code on GitHub →</a></p>
+          -->
+        </div>
+      </article>
+
       <article class="project" id="frontier">
         <aside class="project-meta">
           <dl>
@@ -906,13 +951,13 @@ section[id] { scroll-margin-top: 64px; }
           <dl>
             <dt>Context</dt><dd>UMARV — Navigation Engineer</dd>
             <dt>When</dt><dd>Sept 2024 – Apr 2025</dd>
-            <dt>Stack</dt><dd>ROS2, C++, PCL, EKF</dd>
+            <dt>Stack</dt><dd>ROS2, C++, PCL</dd>
           </dl>
         </aside>
         <div>
           <p class="kicker">Autonomy · IGVC 2025 finalist</p>
           <h3>ROS2 sensor fusion &amp; high-speed C++ path planning</h3>
-          <p>Fused GNSS, IMU, LiDAR, and camera odometry in ROS2 (using PCL) with tuned EKF gains. Optimized A* and BFS search heuristics from scratch in C++, cutting node expansions for 50% faster motion planning.</p>
+          <p>Fused GNSS, IMU, LiDAR, and camera odometry in ROS2 (using PCL). Optimized A* and BFS search heuristics from scratch in C++, cutting node expansions for 50% faster motion planning.</p>
           <p>Co-authored the team's IGVC design report; the team reached the IGVC 2025 finals.</p>
           <ul class="tags"><li>ROS2</li><li>Sensor fusion</li><li>A*</li><li>LiDAR</li></ul>
           <p style="margin:20px 0 0"><a class="inline-link" href="http://www.igvc.org/design/2025/18.pdf" target="_blank" rel="noopener noreferrer">Read the IGVC 2025 design report (PDF) →</a></p>
